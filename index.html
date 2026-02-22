@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krishan Kumar — Software Engineer</title>
+  <meta name="description" content="Software engineer building systems tools, networking libraries, and IoT applications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --bg-code: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --accent: #58d5c9;
+      --accent-dim: #2ea69a;
+      --accent-glow: rgba(88, 213, 201, 0.1);
+      --purple: #bc8cff;
+      --blue: #58a6ff;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --orange: #f0883e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Hero ────────────────────────────────────── */
+    .hero {
+      padding: 100px 0 60px;
+      text-align: center;
+    }
+    .hero-greeting {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .hero-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-links a {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .hero-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Section ─────────────────────────────────── */
+    section {
+      padding: 60px 0;
+    }
+    .section-label {
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    /* ── Project cards ───────────────────────────── */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+    .project-card:hover {
+      border-color: var(--accent-dim);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .project-card.featured {
+      border-color: var(--accent-dim);
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(88, 213, 201, 0.03) 100%);
+    }
+    .project-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .project-icon {
+      font-size: 1.3rem;
+    }
+    .project-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .project-name a {
+      color: var(--text);
+    }
+    .project-name a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .featured-badge {
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .project-desc {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .tag-c { border-color: var(--blue); color: var(--blue); }
+    .tag-ts { border-color: var(--blue); color: var(--blue); }
+    .tag-cs { border-color: var(--purple); color: var(--purple); }
+    .tag-systems { border-color: var(--accent); color: var(--accent); }
+    .tag-networking { border-color: var(--orange); color: var(--orange); }
+    .tag-iot { border-color: var(--green); color: var(--green); }
+    .tag-dotnet { border-color: var(--purple); color: var(--purple); }
+
+    .project-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .project-lang {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .lang-c { background: #555555; }
+    .lang-ts { background: #3178c6; }
+    .lang-cs { background: #178600; }
+
+    /* ── Highlights ──────────────────────────────── */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .highlight-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .highlight-label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* ── Footer ──────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-stats { 
+        flex-direction: row; 
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-greeting mono">hi, i'm</div>
+    <h1>Krishan Kumar</h1>
+    <p>Software engineer who likes building things close to the metal — systems tools, networking, and understanding how hardware actually works.</p>
+    <div class="hero-links">
+      <a href="https://github.com/krishankumar95">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Highlights -->
+<section>
+  <div class="container">
+    <div class="highlights">
+      <div class="highlight-card">
+        <div class="highlight-value">C · C# · TS</div>
+        <div class="highlight-label">Languages</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-value">Systems</div>
+        <div class="highlight-label">Low-level memory, CPU caches</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-value">Networking</div>
+        <div class="highlight-label">TCP, TLS, middleware</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-value">IoT</div>
+        <div class="highlight-label">ESP8266, smart home</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section>
+  <div class="container">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Things I've built</h2>
+
+    <div class="projects">
+
+      <!-- volatile-membench (featured) -->
+      <div class="project-card featured">
+        <div>
+          <div class="project-header">
+            <span class="project-icon">⚡</span>
+            <span class="project-name"><a href="https://github.com/krishankumar95/volatile-membench">volatile-membench</a></span>
+            <span class="featured-badge">Featured</span>
+          </div>
+          <p class="project-desc">
+            Cross-platform memory benchmarking tool that measures cache latency, DRAM bandwidth, and automatically detects cache hierarchy boundaries — all with sub-nanosecond precision. Uses pointer-chase techniques with randomized Hamiltonian cycles to defeat hardware prefetchers. Features an interactive terminal UI with arrow-key navigation.
+          </p>
+          <p class="project-desc" style="margin-bottom: 12px">
+            Tested on Apple M1 (ARM64) and AMD 5800X3D (x86_64 + 96 MB V-Cache) with GPU support via CUDA/HIP.
+          </p>
+          <div class="project-tags">
+            <span class="tag tag-c">C11</span>
+            <span class="tag tag-systems">Systems Programming</span>
+            <span class="tag">CMake</span>
+            <span class="tag">ARM64</span>
+            <span class="tag">x86_64</span>
+            <span class="tag">CUDA</span>
+          </div>
+        </div>
+        <div class="project-stats">
+          <span class="project-lang"><span class="lang-dot lang-c"></span>C</span>
+        </div>
+      </div>
+
+      <!-- vibe-coding-mono-repo -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <span class="project-icon">🛠️</span>
+            <span class="project-name"><a href="https://github.com/krishankumar95/vibe-coding-mono-repo">vibe-coding-mono-repo</a></span>
+          </div>
+          <p class="project-desc">
+            A collection of quick-build projects solving real-world problems. Includes an Android TCP hex client for controlling ESP8266-based smart home relay boards (IoT), and a .NET TCP server implementation. Built with a "vibe coding" philosophy — rapid prototyping with AI assistance.
+          </p>
+          <div class="project-tags">
+            <span class="tag tag-ts">TypeScript</span>
+            <span class="tag tag-cs">C#</span>
+            <span class="tag tag-iot">IoT</span>
+            <span class="tag tag-networking">TCP</span>
+            <span class="tag">ESP8266</span>
+            <span class="tag">Android</span>
+          </div>
+        </div>
+        <div class="project-stats">
+          <span class="project-lang"><span class="lang-dot lang-ts"></span>TypeScript</span>
+        </div>
+      </div>
+
+      <!-- api-acumen-v2 -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <span class="project-icon">🔍</span>
+            <span class="project-name"><a href="https://github.com/krishankumar95/api-acumen-v2">API Acumen v2</a></span>
+          </div>
+          <p class="project-desc">
+            Generic .NET tracing middleware for Web APIs. Drop it into any ASP.NET Core application to get automatic request/response tracing, diagnostics, and observability — without modifying your controllers. Designed to be pluggable and zero-config.
+          </p>
+          <div class="project-tags">
+            <span class="tag tag-cs">C#</span>
+            <span class="tag tag-dotnet">.NET</span>
+            <span class="tag">ASP.NET Core</span>
+            <span class="tag">Middleware</span>
+            <span class="tag">Observability</span>
+          </div>
+        </div>
+        <div class="project-stats">
+          <span class="project-lang"><span class="lang-dot lang-cs"></span>C#</span>
+        </div>
+      </div>
+
+      <!-- net6-tcp-tls-example -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <span class="project-icon">🔒</span>
+            <span class="project-name"><a href="https://github.com/krishankumar95/net6-tcp-tls-example">TCP/TLS Explorer</a></span>
+          </div>
+          <p class="project-desc">
+            A hands-on .NET 6 TCP server exploring TLS internals — certificate generation with OpenSSL, TLS handshake mechanics, and secure socket programming. Built as a learning tool for understanding transport-layer security from the ground up.
+          </p>
+          <div class="project-tags">
+            <span class="tag tag-cs">C#</span>
+            <span class="tag tag-dotnet">.NET 6</span>
+            <span class="tag tag-networking">TCP/TLS</span>
+            <span class="tag">OpenSSL</span>
+            <span class="tag">Security</span>
+          </div>
+        </div>
+        <div class="project-stats">
+          <span class="project-lang"><span class="lang-dot lang-cs"></span>C#</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>
+      Built with plain HTML & CSS — no frameworks, no build step.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
